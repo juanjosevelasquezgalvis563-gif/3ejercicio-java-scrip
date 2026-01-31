@@ -1,31 +1,34 @@
 
-const empleados=[
-   {nombre:"juan",salario:1200,activo:true},
-   {nombre:"ana",salario:900,activo:false},
-   {nombre:"luis",salario:1500,activo:true},
-   {nombre:"maria",salario:1100,activo:true},
-   {nombre:"kevin",salario:800,activo:false}
+const estudiantes=[
+   {nombre:"juan",nota:3.5},
+   {nombre:"luis",nota:2.8},
+   {nombre:"ana",nota:4.2},
+   {nombre:"kevin",nota:1.9},
+   {nombre:"marta",nota:3.9}
 ]
-function resumenempleados(empleados){
-   let activo=0;
-   let inactivo=0;
+function estudiantesaprobados(arr){
+   let aprobaron=0;
+   let reprobaron=0;
    let suma=0;
-   for(let i=0; i<empleados.length;i++){
-      if(empleados[i].activo===true){
-         activo++;
-          suma+=empleados[i].salario
-         
-      } else{
-         inactivo++;
+   for(let i=0; i<estudiantes.length;i++){
+      if(estudiantes[i].nota>3){
+         aprobaron++;
+         suma+=estudiantes[i].nota
+      } else {
+         reprobaron++;
       }
+      
    }
-    let promedio=suma/activo;
+   const promedio =suma/aprobaron;
    return{
-      activos:activo,
-      inactivos:inactivo,
-      sumaSalariosActivos:suma,
+      aprobados:aprobaron,
+      reprobados:reprobaron,
+      sumaDeNotas:suma,
       promedio:promedio
    }
 }
-const empleados12345=resumenempleados(empleados)
-console.log(empleados12345);
+const estudiantes12345=estudiantesaprobados(estudiantes)
+console.log(estudiantes12345);
+
+
+
